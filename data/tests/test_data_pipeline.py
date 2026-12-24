@@ -55,7 +55,7 @@ class DataPipelineTests(unittest.TestCase):
             self.assertEqual(counts["vehicles"], 24)
             self.assertEqual(counts["accidents"], 15)
             self.assertGreaterEqual(counts["accident_vehicles"], 15)
-            self.assertEqual(counts["system_conditions"], 24 * 20)
+            self.assertEqual(counts["system_conditions"], 24 * 20 * 3)
             self.assertGreater(counts["fault_codes"], 0)
             self.assertGreater(counts["warnings_before_crash"], 0)
             self.assertEqual(connection.execute("PRAGMA foreign_key_check").fetchall(), [])
@@ -167,7 +167,7 @@ class DataPipelineTests(unittest.TestCase):
             )
             self.assertEqual(
                 connection.execute("SELECT COUNT(*) FROM system_conditions").fetchone()[0],
-                12 * 20,
+                12 * 20 * 3,
             )
         finally:
             connection.close()

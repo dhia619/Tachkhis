@@ -96,6 +96,17 @@ def _displacement_for_engine(engine: str, bounds: tuple[int, int], rng: random.R
     return rng.randint(*bounds)
 
 
+def _vehicle_type_for_model(model: str) -> str:
+    m = model.lower()
+    if any(k in m for k in ("captur", "2008", "tiguan", "t-roc", "rav4", "tucson", "sportage", "kuga", "duster", "qashqai", "juke", "mokka", "cr-v", "cx-5", "vitara", "asx", "renegade")):
+        return "SUV"
+    if any(k in m for k in ("kangoo", "partner", "dokker")):
+        return "Van"
+    if any(k in m for k in ("symbol", "passat", "corolla", "accent", "tipo", "logan", "series", "c-class", "a4", "octavia")):
+        return "Sedan"
+    return "Hatchback"
+
+
 def generate_vehicles(count: int = 500, seed: int = 42) -> list[dict]:
     """Return count vehicle rows. Same seed yields the same records."""
     if count < 1:
@@ -121,9 +132,13 @@ def generate_vehicles(count: int = 500, seed: int = 42) -> list[dict]:
         while vin in used_vins:
             vin = "SIM" + ''.join(rng.choice(VIN_ALPHABET) for _ in range(14))
         used_vins.add(vin)
+        plate_series = 120 + (year - 2010) * 9 + (i % 7)
+        plate_number = f"{plate_series} TU {rng.randint(1000, 9999)}"
         rows.append({
-            "vehicle_id": f"VEH-{i:05d}", "vin": vin, "make": make, "model": model,
-            "year": year, "fuel_type": fuel_type, "engine_type": engine_type,
+            "vehicle_id": f"VEH-{i:05d}", "vin": vin, "plate_number": plate_number,
+            "make": make, "model": model, "year": year,
+            "vehicle_type": _vehicle_type_for_model(model),
+            "fuel_type": fuel_type, "engine_type": engine_type,
             "transmission": rng.choice(transmissions), "mileage_km": mileage,
             "power_kw": round(rng.uniform(*powers), 1),
             "displacement_cc": _displacement_for_engine(engine_type, displacements, rng),

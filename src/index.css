@@ -1,0 +1,179 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    overflow-x: hidden;
+    background: #e9eef8;
+    color: #111834;
+  }
+
+  .dark body {
+    background: #070d1b;
+    color: #f1f5f9;
+  }
+
+  ::-webkit-scrollbar {
+    width: 7px;
+    height: 7px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(100, 116, 139, 0.25);
+    border-radius: 9999px;
+  }
+  .dark ::-webkit-scrollbar-thumb {
+    background: rgba(148, 163, 184, 0.25);
+  }
+}
+
+/* Signature frosted periwinkle-white atmospheric backdrop */
+.frost-app-bg {
+  background:
+    radial-gradient(1200px 620px at 78% -4%, rgba(255, 255, 255, 0.85) 0%, rgba(224, 232, 248, 0.45) 45%, transparent 72%),
+    radial-gradient(900px 600px at 8% 12%, rgba(255, 255, 255, 0.72) 0%, transparent 65%),
+    radial-gradient(950px 700px at 92% 96%, rgba(196, 209, 236, 0.65) 0%, transparent 70%),
+    linear-gradient(155deg, #f3f6fc 0%, #e7edf8 46%, #dce4f4 100%);
+}
+
+.dark .frost-app-bg {
+  background:
+    radial-gradient(1100px 550px at 80% -5%, rgba(14, 116, 144, 0.2) 0%, transparent 65%),
+    radial-gradient(800px 500px at 10% 20%, rgba(59, 130, 246, 0.1) 0%, transparent 60%),
+    linear-gradient(160deg, #070d1b 0%, #091224 55%, #070e1d 100%);
+}
+
+.frost-card {
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  box-shadow:
+    0 10px 30px -12px rgba(24, 39, 88, 0.12),
+    0 1px 0 rgba(255, 255, 255, 0.9) inset;
+}
+
+.dark .frost-card {
+  background: rgba(15, 23, 42, 0.8);
+  border: 1px solid rgba(51, 65, 85, 0.72);
+  box-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.45);
+}
+
+.frost-pill {
+  background: rgba(255, 255, 255, 0.74);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 6px 18px -8px rgba(24, 39, 88, 0.12);
+}
+
+.dark .frost-pill {
+  background: rgba(15, 23, 42, 0.82);
+  border: 1px solid rgba(51, 65, 85, 0.75);
+  box-shadow: 0 6px 18px -8px rgba(0, 0, 0, 0.4);
+}
+
+.navy-btn {
+  background: linear-gradient(135deg, #212a4f 0%, #161d3a 100%);
+  color: #ffffff;
+  box-shadow: 0 10px 22px -10px rgba(22, 29, 58, 0.65);
+}
+.navy-btn:hover {
+  background: linear-gradient(135deg, #2a3563 0%, #1b2447 100%);
+}
+
+.dark .navy-btn {
+  background: linear-gradient(135deg, #06b6d4 0%, #0284c7 100%);
+  box-shadow: 0 10px 22px -10px rgba(6, 182, 212, 0.55);
+}
+
+/* Soft edge masking for hero wireframe car */
+.hero-car-mask {
+  mask-image: linear-gradient(to left, rgba(0, 0, 0, 1) 60%, rgba(0, 0, 0, 0) 100%),
+    linear-gradient(to top, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 1) 18%, rgba(0, 0, 0, 1) 90%, rgba(0, 0, 0, 0) 100%);
+  mask-composite: intersect;
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 22%, black 98%, transparent 100%);
+}
+
+.road-corner-mask {
+  -webkit-mask-image: radial-gradient(ellipse 95% 90% at 100% 100%, black 25%, transparent 76%);
+  mask-image: radial-gradient(ellipse 95% 90% at 100% 100%, black 25%, transparent 76%);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes panelFadeSlide {
+  from {
+    opacity: 0;
+    transform: translateX(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes sheetSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-panel-in {
+  animation: panelFadeSlide 0.22s ease-out both;
+}
+
+@media (max-width: 1023px) {
+  .animate-panel-in {
+    animation: sheetSlideUp 0.24s ease-out both;
+  }
+}
+
+.glass-panel {
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+/* Custom range slider for time travel */
+input[type='range'].time-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 999px;
+  outline: none;
+}
+input[type='range'].time-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  background: #212a4f;
+  border: 2px solid #ffffff;
+  box-shadow: 0 2px 10px rgba(33, 42, 79, 0.45);
+  cursor: pointer;
+}
+.dark input[type='range'].time-slider::-webkit-slider-thumb {
+  background: #06b6d4;
+  box-shadow: 0 0 10px rgba(6, 182, 212, 0.7);
+}
+input[type='range'].time-slider::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  background: #212a4f;
+  border: 2px solid #ffffff;
+  box-shadow: 0 2px 10px rgba(33, 42, 79, 0.45);
+  cursor: pointer;
+}

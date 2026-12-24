@@ -1,0 +1,15 @@
+# Dependencies & build output
+node_modules/
+dist/
+
+# Generated local database & CSV exports (run `npm run seed` to regenerate)
+data/storage/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# OS / IDE files
+.DS_Store
+*.log
+*.tsbuildinfo

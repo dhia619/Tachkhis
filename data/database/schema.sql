@@ -3,9 +3,11 @@ PRAGMA foreign_keys = ON;
 CREATE TABLE IF NOT EXISTS vehicles (
     vehicle_id TEXT PRIMARY KEY,
     vin TEXT UNIQUE,
+    plate_number TEXT,
     make TEXT NOT NULL,
     model TEXT NOT NULL,
     year INTEGER NOT NULL CHECK (year BETWEEN 1950 AND 2100),
+    vehicle_type TEXT,
     fuel_type TEXT NOT NULL CHECK (fuel_type IN ('petrol','diesel','hybrid','electric','lpg','other')),
     engine_type TEXT,
     transmission TEXT CHECK (transmission IS NULL OR transmission IN ('manual','automatic','cvt','other')),
@@ -48,13 +50,14 @@ CREATE TABLE IF NOT EXISTS system_conditions (
     measured_value REAL CHECK (measured_value IS NULL OR measured_value >= 0),
     measurement_unit TEXT,
     inspection_datetime TEXT NOT NULL,
+    snapshot_index INTEGER NOT NULL DEFAULT 0,
     notes TEXT,
     source_name TEXT,
     source_type TEXT,
     source_reference TEXT,
     confidence_level TEXT CHECK (confidence_level IS NULL OR confidence_level IN ('high','medium','low','unknown')),
     FOREIGN KEY (vehicle_id) REFERENCES vehicles(vehicle_id) ON DELETE CASCADE,
-    UNIQUE (vehicle_id, system_name, component_name, inspection_datetime)
+    UNIQUE (vehicle_id, system_name, component_name, snapshot_index, inspection_datetime)
 );
 
 CREATE TABLE IF NOT EXISTS fault_codes (
